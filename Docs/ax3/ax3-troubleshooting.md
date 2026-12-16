@@ -448,17 +448,7 @@ To verify the performance of a particular device, a test recording should be mad
 
 If you receive a warning from the operating system about the filesystem (e.g. *Error Checking* / *Repair this drive* / *Do you want to scan and fix* / *Please run the Chkdsk utility.*) you should initially ignore the message -- do not allow the operating system to try to fix anything as this can cause problems.  You should check that you do not have any other software unnecessarily writing to the removable drives, or interfering with their operation (e.g. potentially some antivirus/security software) that may cause filesystem corruption.  
 
-You should attempt to continue as normal (see next section).
-
-### Using or clearing a device
-
-If the device contains useful data: see [Manually downloading data](#manually-downloading-data) below.
-
-If a device does not contain the only copy of useful data, it may be used as usual, or cleared:
-
-1. Try to clear, or configure a new recording (even to a temporary configuration that you can immediately *Clear* if unwanted) on the device as normal using *OmGui*.
-2. If this doesn't work, follow the [Connection Troubleshooting](#connection-troubleshooting) and [OmGui Software Troubleshooting](#omgui-software-troubleshooting) troubleshooting instructions above, up to [Resetting the Device](#resetting-the-device) if required (but it might be useful to obtain a diagnostics report from the device: [Device Log - Method 1](#device-log) -- before clearing the device).  
-3. To confirm the performance of a particular device in the future, a [test recording](#test-recording) is recommended.
+You should attempt to continue as normal, see next two sections: [Manually downloading data](#manually-downloading-data) and [Using or clearing a device](#using-or-clearing-a-device).
 
 ### Manually downloading data
 
@@ -469,7 +459,17 @@ If the device contains useful data:
 3. Locate the `CWA-DATA.CWA` data file.  If it does not contain more than 1024 bytes, the file only contains the configuration and not a recording.
 4. Attempt to copy off the `CWA-DATA.CWA` data file to your local computer.  You may need to rename this file afterwards to identify the file and prevent conflicts for any future file with the same name.
 5. If you have any problems with copying off the file, it may still be possible to recover the data: try the [cwa-recover](https://github.com/digitalinteraction/cwa-recover/) process.
-6. Once the data is downloaded, see [Using or clearing a device](#using-or-clearing-a-device)
+6. Once the data is downloaded, see next section: [Using or clearing a device](#using-or-clearing-a-device)
+
+### Using or clearing a device
+
+If the device contains useful data: see [Manually downloading data](#manually-downloading-data) below.
+
+If a device does not contain the only copy of useful data, it may be used as usual, or cleared:
+
+1. Try to clear, or configure a new recording (even to a temporary configuration that you can immediately *Clear* if unwanted) on the device as normal using *OmGui*.
+2. If this doesn't work, follow the [Connection Troubleshooting](#connection-troubleshooting) and [OmGui Software Troubleshooting](#omgui-software-troubleshooting) troubleshooting instructions above, up to [Resetting the Device](#resetting-the-device) if required (but it might be useful to obtain a diagnostics report from the device: [Device Log - Method 1](#device-log) -- before clearing the device).  
+3. To confirm the performance of a particular device in the future, a [test recording](#test-recording) is recommended.
 
 ### Partially-downloaded data
 
