@@ -38,7 +38,7 @@
 
 5. Under Windows Explorer's *This PC* where you see your computer's drives, **does the AX device appear as a drive?**
 
-    * If so: you can manually copy off the data file `CWA-DATA.CWA`, if required.
+    * If so: you can [manually copy off](#manually-downloading-data) the `CWA-DATA.CWA` data file, if required.
    
     * If not: might your computer have any strict anti-virus software or security policies about access to removable USB drives? 
 
@@ -148,7 +148,7 @@ You can obtain a detailed log from the attached device, which gives a reason for
 3. In the toolbar, select *Extract All* / *Extract*.
 4. In the newly-created extracted folder, locate the file: `log.cmd`
 5. Ensuring only a single device is attached, double-click `log.cmd` to run the tool.  If you are prompted with a warning, try *More Info* / *Open Anyway*.
-7. Use the mouse to click and drag to select the output text, and press *Enter* to copy the text  to the clipboard.  There may be some unexpected letters or unusal symbols at the end of some of the lines, these can be ignored.  
+7. Use the mouse to click and drag to select the output text, and press *Enter* to copy the text to the clipboard.  There may be some unexpected letters or unusal symbols at the end of some of the lines, these can be ignored.  
 8. Paste the text into a new text document to save it.  This should be a timestamped record of the device's "stop reasons".
 
 </details>
@@ -213,7 +213,7 @@ This message is given when the device is accessed through a communication channe
 
 1. Initially, try disconnecting and reconnecting the device.
 
-2. If the device contains useful data, as an initial priority, you can try to download the data manually as described in [Filesystem or data problems](#filesystem-or-data-problems).
+2. If the device contains useful data, as an initial priority, you can try to download the data manually as described in [Manually downloading data](#manually-downloading-data).
 
 3. If every device you have tried has a similar issue, check that you are not running anti-virus/security software, or other software that could be interfering with device communication (such as software that interacts with hardware devices using a serial/COM port).  If in doubt, try the device on another computer without such software (e.g. a personal laptop).
 
@@ -244,7 +244,7 @@ This message is given when the device is accessed through a communication channe
 
 **NOTE:** This step is for advanced use only, and should only be performed if necessary.
 
-**IMPORTANT:** This will *reformat* the device, deleting any existing data on there.  Please be certain it does not have the only copy of any data you'd like to keep.  You can manually move off data from the drive by locating the device's drive letter in *File Explorer* and move the `CWA-DATA.CWA` file to a safe location (see: [Filesystem or data problems](#filesystem-or-data-problems) for additional information).
+**IMPORTANT:** This will *reformat* the device, deleting any existing data on there.  Please be certain it does not have the only copy of any data you'd like to keep.  You can manually move off data from the drive by locating the device's drive letter in *File Explorer* and move the `CWA-DATA.CWA` file to a safe location (see: [Manually downloading data](#manually-downloading-data)).
 
 **Method 1: Web Page**
 
@@ -446,13 +446,30 @@ To verify the performance of a particular device, a test recording should be mad
 
 ## Filesystem or data problems
 
-If you receive a warning from the operating system about the filesystem (e.g. *Error Checking* / *Repair this drive* / *Do you want to scan and fix* / *Please run the Chkdsk utility.*) you should initially ignore the message -- do not allow the operating system to try to fix anything as this can cause problems.  You should attempt to continue as normal:
+If you receive a warning from the operating system about the filesystem (e.g. *Error Checking* / *Repair this drive* / *Do you want to scan and fix* / *Please run the Chkdsk utility.*) you should initially ignore the message -- do not allow the operating system to try to fix anything as this can cause problems.  You should check that you do not have any other software unnecessarily writing to the removable drives, or interfering with their operation (e.g. potentially some antivirus/security software) that may cause filesystem corruption.  
 
-* **If the device contains useful data:** try to download the data as usual.  If this does not work, locate the device's drive (e.g. *File Explorer* / *This PC* / identify and open the device's drive), and try to directly copy off the `CWA-DATA.CWA` data file.  If you have any problems with copying off the file, it may still be possible to recover the data: try the [cwa-recover](https://github.com/digitalinteraction/cwa-recover/) process.  It would be useful to obtain a diagnostics report from the device: [Device Log - Method 1](#device-log).  
+You should attempt to continue as normal (see next section).
 
-* **If the device does not contain useful data:** try to configure a new recording on the device as normal (even to a temporary configuration that you can immediately *Clear* if unwanted).  If this doesn't work, follow the troubleshooting instructions above, up to [Resetting the Device](#resetting-the-device) if required.  It might be useful to obtain a diagnostics report from the device: [Device Log - Method 1](#device-log) -- before clearing the device.  
+### Using or clearing a device
 
-You should check that you do not have any other software unnecessarily writing to the removable drives, or interfering with their operation (e.g. potentially some antivirus/security software) that may cause filesystem corruption.  To confirm the performance of a particular device in the future, a [test recording](#test-recording) is recommended -- if this is unsuccessful, the device should not be used.
+If the device contains useful data: see [Manually downloading data](#manually-downloading-data) below.
+
+If a device does not contain the only copy of useful data, it may be used as usual, or cleared:
+
+1. Try to clear, or configure a new recording (even to a temporary configuration that you can immediately *Clear* if unwanted) on the device as normal using *OmGui*.
+2. If this doesn't work, follow the [Connection Troubleshooting](#connection-troubleshooting) and [OmGui Software Troubleshooting](#omgui-software-troubleshooting) troubleshooting instructions above, up to [Resetting the Device](#resetting-the-device) if required (but it might be useful to obtain a diagnostics report from the device: [Device Log - Method 1](#device-log) -- before clearing the device).  
+3. To confirm the performance of a particular device in the future, a [test recording](#test-recording) is recommended.
+
+### Manually downloading data
+
+If the device contains useful data:
+
+1. Try to download the data from the device using *OmGui* as usual.
+2. If this does not work, locate the device's drive: Windows *File Explorer*, *This PC*, then identify and open the device's drive letter.
+3. Locate the `CWA-DATA.CWA` data file.  If it does not contain more than 1024 bytes, the file only contains the configuration and not a recording.
+4. Attempt to copy off the `CWA-DATA.CWA` data file to your local computer.  You may need to rename this file afterwards to identify the file and prevent conflicts for any future file with the same name.
+5. If you have any problems with copying off the file, it may still be possible to recover the data: try the [cwa-recover](https://github.com/digitalinteraction/cwa-recover/) process.
+6. Once the data is downloaded, see [Using or clearing a device](#using-or-clearing-a-device)
 
 ### Partially-downloaded data
 
