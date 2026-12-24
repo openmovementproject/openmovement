@@ -77,7 +77,9 @@ In addition to the open source software and documentation discussed above, other
 
 ## Large-scale deployments
 
-For large-scale deployments, you may be interested in the following:
+*Download, recharging, and configuring:* A single device can typically be downloaded at its [transfer rate](https://github.com/openmovementproject/openmovement/blob/master/Docs/ax3/ax3-technical.md#transfer-rate), but it be best to keep it connected for a little longer to ensure the device is fully recharged.  Downloads can be unattended once started.  Many downloads can be run in parallel (e.g. through a powered USB hub -- passive USB hubs must not be used) without significantly affecting the overall duration.  A reasonable configuration would be to use 3x powered 7-port USB hubs on one computer, so up to 21 downloads in parallel.  Multiple computers could be used to simultaneously transfer from more devices.
+
+*Software:* For large-scale deployments:
 
 1.	The standard *OmGui* configuration software can configure multiple devices at once (select multiple devices using the standard Shift+click for range selection, and Ctrl+click for toggle selection) before configuring - but only as long as they have an identical configuration.  However, it is recommended to set a unique session ID for each device, so this option may not be suitable.  Batch processing operations can be performed on files in a similar way.
    
